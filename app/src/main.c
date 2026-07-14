@@ -17,6 +17,21 @@ void parse_args(int argc, char *argv[], PassOpts *opts) {
     	opts->alphabet = NULL;
     	opts->weights = NULL;
     	opts->weights_count = 0;
+
+	for (int i = 1; i < argc; i++) {
+        	if (strncmp(argv[i], "-minl", 5) == 0) {
+            		char *val = argv[i] + 5;
+            		if (*val == '=' || *val == ':') val++; 
+            		if (*val == '\0' && i + 1 < argc) val = argv[++i];
+            		opts->min_len = atoi(val);
+        	}
+		else if (strncmp(argv[i], "-maxl", 5) == 0) {
+            		char *val = argv[i] + 5;
+            		if (*val == '=' || *val == ':') val++; 
+            		if (*val == '\0' && i + 1 < argc) val = argv[++i];
+            		opts->max_len = atoi(val);
+        	}
+    	}
 }
 
 int main(int argc, char *argv[]) {
