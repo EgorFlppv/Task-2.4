@@ -32,6 +32,15 @@ void parse_args(int argc, char *argv[], PassOpts *opts) {
             		opts->max_len = atoi(val);
         	}
     	}
+
+	// Заглушка для парсинга -d и -D, -a, -C и вероятностей
+        	// ...
+        
+        if (opts->min_len > opts->max_len) {
+		fprintf(stderr, "Ошибка: minl не может быть больше maxl\n");
+            	exit(1);
+	}
+
 }
 
 int main(int argc, char *argv[]) {
