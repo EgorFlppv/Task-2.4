@@ -26,7 +26,11 @@ void generate_passwords(const PassOpts *opts) {
         	int len = opts->min_len + rand() % (opts->max_len - opts->min_len + 1);
         
         	for (int j = 0; j < len; j++) {
-            		if (opts->alphabet != NULL) {
+            		if (opts->weights_count > 0) {
+                		// Берем с учетом веса
+                		putchar(get_char_by_weight(opts->weights, opts->weights_count));
+            		}
+			else if (opts->alphabet != NULL) {
                 		// Равномерное распределение по переданному алфавиту
                 		putchar(opts->alphabet[rand() % strlen(opts->alphabet)]);
             		}
