@@ -51,5 +51,9 @@ int main(int argc, char *argv[]) {
 	srand(time(NULL));
     	PassOpts opts = {0};
     	parse_args(argc, argv, &opts);
+
+	// Тут выделяется память под алфавиты и веса (логика парсера)
+    	generate_passwords(&opts);
+
 	return 0;
 }
