@@ -1,19 +1,14 @@
 /*
-main.c - главный модуль программы. 
-
-Маткин Илья Александрович	06.07.2026
-*/
-
-#include <lib_main.h>
- 
+ * Кастомный парсер командной строки.
+ * ФИО: Филиппов Егор Ильич
+ * Группа: МК-102
+ */
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#include "passgen.h"
 
-
-int main (int argc, char *argv[], char *envp[]) {
-
-int a = 2;
-int b = 3;
-
-	printf ("%d + %d = %d\n", a, b, LibAddFunction(a, b));
+int main(int argc, char *argv[]) {
 	return 0;
 }
