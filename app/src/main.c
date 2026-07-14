@@ -54,6 +54,9 @@ int main(int argc, char *argv[]) {
 
 	// Тут выделяется память под алфавиты и веса (логика парсера)
     	generate_passwords(&opts);
+	
+	if (opts.weights) free(opts.weights);
+    	if (opts.alphabet) free(opts.alphabet);
 
 	return 0;
 }
