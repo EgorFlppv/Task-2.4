@@ -35,6 +35,10 @@ void parse_args(int argc, char *argv[], PassOpts *opts) {
 
 	// Заглушка для парсинга -d и -D, -a, -C и вероятностей
         	// ...
+
+	// Для оценки 4 добавляется парсинг флага с вероятностями,
+        // нормализация остатков вероятностей и заполнение opts->weights
+	
         
         if (opts->min_len > opts->max_len) {
 		fprintf(stderr, "Ошибка: minl не может быть больше maxl\n");
