@@ -14,7 +14,13 @@ void generate_passwords(const PassOpts *opts) {
         	int len = opts->min_len + rand() % (opts->max_len - opts->min_len + 1);
         
         	for (int j = 0; j < len; j++) {
-            	// Тут будет генерация символа
+            		if (opts->alphabet != NULL) {
+                		// Равномерное распределение по переданному алфавиту
+                		putchar(opts->alphabet[rand() % strlen(opts->alphabet)]);
+            		}
+			else {
+                		putchar('a' + (rand() % 26)); // Фолбэк
+            		}
         	}
         	putchar('\n');
     	}
