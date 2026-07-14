@@ -15,4 +15,10 @@ if(BUILD_TESTING)
 	add_test(NAME Test_DelimiterEqual COMMAND app_main -minl=5 -maxl=10)
 	add_test(NAME Test_Count COMMAND app_main -c 5)
 
+	add_test(NAME Test_BadLength COMMAND app_main -minl 20 -maxl 10)
+	set_tests_properties(Test_BadLength PROPERTIES WILL_FAIL TRUE)
+
+	add_test(NAME Test_ConflictAlpha COMMAND app_main -a abc -C aD)
+	set_tests_properties(Test_ConflictAlpha PROPERTIES WILL_FAIL TRUE)
+
 endif()
