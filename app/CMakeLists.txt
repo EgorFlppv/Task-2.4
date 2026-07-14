@@ -21,4 +21,7 @@ if(BUILD_TESTING)
 	add_test(NAME Test_ConflictAlpha COMMAND app_main -a abc -C aD)
 	set_tests_properties(Test_ConflictAlpha PROPERTIES WILL_FAIL TRUE)
 
+	add_test(NAME Test_CustomDelim COMMAND app_main -d ! -minl!10)
+	add_test(NAME Test_Probabilities COMMAND app_main -C:aD -p 0.8 0.2)
+
 endif()
