@@ -9,5 +9,13 @@
 #include <string.h>
 
 void generate_passwords(const PassOpts *opts) {
-    // Каркас функции
+	for (int i = 0; i < opts->count; i++) {
+        	// Случайная длина между min и max
+        	int len = opts->min_len + rand() % (opts->max_len - opts->min_len + 1);
+        
+        	for (int j = 0; j < len; j++) {
+            	// Тут будет генерация символа
+        	}
+        	putchar('\n');
+    	}
 }
