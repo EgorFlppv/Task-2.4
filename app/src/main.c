@@ -48,5 +48,8 @@ void parse_args(int argc, char *argv[], PassOpts *opts) {
 }
 
 int main(int argc, char *argv[]) {
+	srand(time(NULL));
+    	PassOpts opts = {0};
+    	parse_args(argc, argv, &opts);
 	return 0;
 }
