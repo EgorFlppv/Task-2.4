@@ -8,6 +8,18 @@
 #include <stdlib.h>
 #include <string.h>
 
+// Выбор символа по вероятности
+static char get_char_by_weight(CharWeight *weights, int count) {
+	double r = (double)rand() / RAND_MAX; 
+    	double cumulative = 0.0;
+    
+    	for (int i = 0; i < count; i++) {
+        	cumulative += weights[i].weight;
+        	if (r <= cumulative) return weights[i].symbol;
+    	}
+    	return weights[count - 1].symbol;
+}
+
 void generate_passwords(const PassOpts *opts) {
 	for (int i = 0; i < opts->count; i++) {
         	// Случайная длина между min и max
