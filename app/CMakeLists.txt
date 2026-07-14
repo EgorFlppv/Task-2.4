@@ -11,4 +11,8 @@ if(BUILD_TESTING)
 	add_test(NAME Test_DefaultArgs COMMAND app_main)
 	add_test(NAME Test_MinMax COMMAND app_main -minl 5 -maxl 10)
 
+	add_test(NAME Test_DelimiterColon COMMAND app_main -minl:5 -maxl:10)
+	add_test(NAME Test_DelimiterEqual COMMAND app_main -minl=5 -maxl=10)
+	add_test(NAME Test_Count COMMAND app_main -c 5)
+
 endif()
