@@ -1,0 +1,19 @@
+{
+  "OutputFoldersPerTargetSystem": {
+    "Local Machine": [
+      "out\\build\\x64-Debug",
+      "out\\install\\x64-Debug"
+    ]
+  },
+  "ExpandedNodes": [
+    "",
+    "\\app",
+    "\\app\\src",
+    "\\lib",
+    "\\lib\\include",
+    "\\lib\\src",
+    "\\vs"
+  ],
+  "SelectedNode": "\\cmake",
+  "PreviewInSolutionExplorer": false
+}
